@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Words That Traveled</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+</head>
+
+<body>
+
+  <main>
+
+   <section class="hero">
+
+    
+  <div class="hero-sticky">
+
+    <p class="eyebrow">
+      WORDS THAT TRAVELED
+    </p>
+    
+    <div class="hero-stage">
+
+        <div class="hero-bg-motion">
+  <span class="hero-ghost hero-ghost-1">قهوة</span>
+  <span class="hero-ghost hero-ghost-2">kahve</span>
+  <span class="hero-ghost hero-ghost-3">café</span>
+</div>
+
+      <div
+        class="travel-word active"
+        id="word-arabic"
+        lang="ar"
+        dir="rtl"
+      >
+        قهوة
+      </div>
+
+      <div
+        class="travel-word"
+        id="word-turkish"
+      >
+        kahve
+      </div>
+
+      <div
+        class="travel-word"
+        id="word-spanish"
+      >
+        café
+      </div>
+
+    </div>
+
+    <p class="hero-language" id="hero-language">
+      Arabic
+    </p>
+
+    <p class="hero-caption" id="hero-caption">
+      Three languages. One traveling word.
+    </p>
+
+    <div class="scroll-cue">
+      SCROLL
+      <span>↓</span>
+    </div>
+
+  </div>
+
+</section>
+
+
+    <section class="intro">
+
+      <div class="text-column">
+
+        <p class="section-kicker">
+          Arabic · Turkish · Spanish
+        </p>
+
+        <h1>
+          Words can travel much farther than the people who speak them.
+        </h1>
+
+        <p>
+          Arabic, Turkish and Spanish belong to different language families.
+          But centuries of trade, migration, conquest and cultural exchange
+          have left traces of one language inside another.
+        </p>
+
+        <p>
+          Some words moved almost directly. Others crossed continents,
+          changed pronunciation, picked up new spellings and passed through
+          several languages before reaching the forms used today.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <section class="family-section">
+
+      <div class="family-grid">
+
+        <div class="family-card">
+          <div class="family-language arabic" lang="ar" dir="rtl">
+            العربية
+          </div>
+          <div class="family-name">
+            Arabic
+          </div>
+          <div class="family-group">
+            Semitic
+          </div>
+        </div>
+
+        <div class="family-card">
+          <div class="family-language">
+            Türkçe
+          </div>
+          <div class="family-name">
+            Turkish
+          </div>
+          <div class="family-group">
+            Turkic
+          </div>
+        </div>
+
+        <div class="family-card">
+          <div class="family-language">
+            Español
+          </div>
+          <div class="family-name">
+            Spanish
+          </div>
+          <div class="family-group">
+            Romance
+          </div>
+        </div>
+
+      </div>
+
+      <p class="family-takeaway">
+        The similarities are not because these languages are siblings.
+        <strong>They are evidence of contact.</strong>
+      </p>
+
+    </section>
+
+    <section class="coffee-journey">
+
+  <div class="journey-sticky">
+
+    <div class="journey-header">
+      <p class="section-kicker">One word, four stops</p>
+
+      <h2>
+        Coffee traveled before it became café.
+      </h2>
+    </div>
+
+    <div class="map-wrap">
+      <svg id="coffee-map"></svg>
+
+      <div class="journey-word-card">
+        <div class="journey-word" id="journey-word">قهوة</div>
+        <div class="journey-place" id="journey-place">Arabic</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="journey-steps">
+
+    <div class="journey-step" data-step="0">
+      <p>
+        The journey begins with the Arabic word
+        <strong>قهوة</strong>, transliterated as
+        <em>qahwah</em>.
+      </p>
+    </div>
+
+    <div class="journey-step" data-step="1">
+      <p>
+        The word entered Turkish as
+        <strong>kahve</strong>.
+      </p>
+    </div>
+
+    <div class="journey-step" data-step="2">
+      <p>
+        From Turkish, it traveled into Italian as
+        <strong>caffè</strong>.
+      </p>
+    </div>
+
+    <div class="journey-step" data-step="3">
+      <p>
+        Spanish eventually adopted
+        <strong>café</strong>.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="bridge-section">
+
+  <div class="bridge-intro">
+    <p class="section-kicker">Arabic as a bridge</p>
+
+    <h2>
+      Arabic wasn't always where the journey began.
+    </h2>
+
+    <p>
+      Some words arrived in Arabic after already traveling across languages.
+      Arabic then carried them farther.
+    </p>
+  </div>
+
+
+  <div class="orange-story">
+
+    <div class="orange-sticky">
+
+      <div class="orange-map-wrap">
+        <svg id="orange-map"></svg>
+
+        <div class="orange-word-display">
+          <div id="orange-word">nāraṅga</div>
+          <div id="orange-language">SANSKRIT</div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="orange-steps">
+
+      <div class="orange-step" data-orange-step="0">
+        <p>
+          The story begins with Sanskrit
+          <strong>nāraṅga</strong>.
+        </p>
+      </div>
+
+      <div class="orange-step" data-orange-step="1">
+        <p>
+          The word moved into Persian as
+          <strong>nārang</strong>.
+        </p>
+      </div>
+
+      <div class="orange-step" data-orange-step="2">
+        <p>
+          Arabic carried the word west as
+          <strong>نارنج</strong>,
+          <em>nāranj</em>.
+        </p>
+      </div>
+
+      <div class="orange-step" data-orange-step="3">
+        <p>
+          In Hispanic Arabic, the form became
+          <strong>naranǧa</strong>.
+        </p>
+      </div>
+
+      <div class="orange-step" data-orange-step="4">
+        <p>
+          Spanish inherited the word as
+          <strong>naranja</strong>.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="transform-section">
+
+  <div class="transform-intro">
+    <p class="section-kicker">What changes in transit?</p>
+
+    <h2>
+      Some borrowed words barely changed.
+      Others became harder to recognize.
+    </h2>
+
+    <p>
+      Arabic loanwords in Turkish adapted to a different sound system and writing system.
+      Some retained almost the same written form. Others changed much more.
+    </p>
+  </div>
+
+  <div class="transform-story">
+
+    <div class="transform-sticky">
+
+      <div class="transform-example" id="transform-example">
+
+        <div class="transform-arabic" id="transform-arabic" lang="ar" dir="rtl">
+          معلوم
+        </div>
+
+        <div class="transform-translit" id="transform-translit">
+          maʿlūm
+        </div>
+
+        <div class="transform-line"></div>
+
+        <div class="transform-turkish" id="transform-turkish">
+          malum
+        </div>
+
+        <div class="transform-score" id="transform-score">
+          nearly unchanged
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="transform-steps">
+
+      <div class="transform-step" data-transform-step="0">
+        <p>
+          Arabic <strong>maʿlūm</strong> entered Turkish as
+          <strong>malum</strong>. Once transliteration marks are normalized,
+          the written forms are almost identical.
+        </p>
+      </div>
+
+      <div class="transform-step" data-transform-step="1">
+        <p>
+          <strong>kitāb</strong> became <strong>kitap</strong>.
+          The structure is still easy to recognize.
+        </p>
+      </div>
+
+      <div class="transform-step" data-transform-step="2">
+        <p>
+          <strong>waqt</strong> became <strong>vakit</strong>.
+          The relationship is less obvious on the page.
+        </p>
+      </div>
+
+      <div class="transform-step" data-transform-step="3">
+        <p>
+          And Arabic <strong>jawāb</strong> became Turkish
+          <strong>cevap</strong> — one of the more visually transformed examples
+          in this prototype.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="article-section">
+
+  <div class="article-intro">
+    <p class="section-kicker">A piece of grammar traveled too</p>
+
+    <h2>
+      Sometimes Spanish inherited more than the word.
+    </h2>
+
+    <p>
+      In many Spanish words of Arabic origin, a form descended from the Arabic
+      definite article <strong>al-</strong> became attached to the borrowed word.
+    </p>
+  </div>
+
+
+  <div class="article-story">
+
+    <div class="article-sticky">
+
+      <div class="article-stage" id="article-stage">
+
+        <div class="article-source">
+
+          <div
+            class="article-arabic"
+            id="article-arabic"
+            lang="ar"
+            dir="rtl"
+          >
+            المخزن
+          </div>
+
+          <div
+            class="article-translit"
+            id="article-translit"
+          >
+            al-maḵzan
+          </div>
+
+        </div>
+
+
+        <div class="article-arrow">
+          →
+        </div>
+
+
+        <div class="article-result">
+          <span
+            class="article-prefix"
+            id="article-prefix"
+          >
+            al
+          </span><span
+            class="article-rest"
+            id="article-rest"
+          >macén</span>
+        </div>
+
+
+        <div class="article-label">
+          Arabic article retained in the Spanish form
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="article-steps">
+
+      <div
+        class="article-step"
+        data-article-step="0"
+      >
+        <p>
+          Arabic <strong>al-maḵzan</strong> eventually became Spanish
+          <strong>almacén</strong>.
+        </p>
+      </div>
+
+
+      <div
+        class="article-step"
+        data-article-step="1"
+      >
+        <p>
+          Arabic <strong>al-qaṣr</strong> became
+          <strong>alcázar</strong>.
+        </p>
+      </div>
+
+
+      <div
+        class="article-step"
+        data-article-step="2"
+      >
+        <p>
+          Arabic <strong>al-quṭn</strong> became
+          <strong>algodón</strong>.
+        </p>
+      </div>
+
+
+      <div
+        class="article-step"
+        data-article-step="3"
+      >
+        <p>
+          But the pattern is not universal. Arabic
+          <strong>as-sukkar</strong> became Spanish
+          <strong>azúcar</strong>, where the article was assimilated rather than
+          preserved as a visible <em>al-</em>.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="similarity-section">
+
+  <div class="similarity-intro">
+    <p class="section-kicker">Across the dataset</p>
+
+    <h2>
+      Not every borrowed word changed by the same amount.
+    </h2>
+
+    <p>
+      Comparing normalized written forms shows a wide range:
+      some Turkish loanwords remain close to their Arabic transliterations,
+      while others look much less alike.
+    </p>
+  </div>
+
+
+  <div class="similarity-story">
+
+    <div class="similarity-sticky">
+
+      <div class="similarity-chart-wrap">
+
+        <div class="similarity-heading">
+          <span>more changed</span>
+          <span>closer written form</span>
+        </div>
+
+        <svg id="similarity-chart"></svg>
+
+      </div>
+
+    </div>
+
+
+    <div class="similarity-steps">
+
+      <div class="similarity-step" data-sim-step="0">
+        <p>
+          At first glance, these are simply Arabic-origin words
+          used in modern Turkish.
+        </p>
+      </div>
+
+      <div class="similarity-step" data-sim-step="1">
+        <p>
+          But once we compare their normalized written forms,
+          a pattern appears.
+        </p>
+      </div>
+
+      <div class="similarity-step" data-sim-step="2">
+        <p>
+          Some pairs remain very close:
+          <strong>maʿlūm → malum</strong> scores 1.00 in this comparison.
+        </p>
+      </div>
+
+      <div class="similarity-step" data-sim-step="3">
+        <p>
+          Others diverge much more.
+          <strong>jawāb → cevap</strong> scores 0.20.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="network-section">
+
+  <div class="network-intro">
+
+    <p class="section-kicker">
+      The bigger picture
+    </p>
+
+    <h2>
+      These words form a network of contact.
+    </h2>
+
+    <p>
+      Some routes are direct. Others pass through several languages.
+      Seen together, the dataset becomes less like a list of translations
+      and more like a map of linguistic exchange.
+    </p>
+
+  </div>
+
+  <div class="network-wrap">
+    <svg id="word-network"></svg>
+  </div>
+
+  <div class="network-tooltip" id="network-tooltip">
+
+  <div
+    class="network-tooltip-meaning"
+    id="network-tooltip-meaning"
+  >
+    coffee
+  </div>
+
+  <div class="network-tooltip-forms">
+
+    <span
+      id="network-tooltip-arabic"
+      class="network-tooltip-arabic"
+      lang="ar"
+      dir="rtl"
+    >
+      قهوة
+    </span>
+
+    <span class="network-tooltip-separator">·</span>
+
+    <span id="network-tooltip-turkish">
+      kahve
+    </span>
+
+    <span class="network-tooltip-separator">·</span>
+
+    <span id="network-tooltip-spanish">
+      café
+    </span>
+
+  </div>
+
+  <div
+    class="network-tooltip-route"
+    id="network-tooltip-route"
+  >
+    Arabic → Turkish → Italian → Spanish
+  </div>
+
+</div>
+
+  <div
+    class="network-tooltip-route"
+    id="network-tooltip-route"
+  >
+    Arabic → Turkish → Italian → Spanish
+  </div>
+
+</div>
+
+  <p class="network-note">
+    Hover over a word or language to trace its connections.
+  </p>
+
+</section>
+
+<section class="word-universe-section">
+
+  <div class="word-universe-intro">
+    <p class="section-kicker">Explore the words</p>
+
+    <h2>
+      Follow individual words across languages.
+    </h2>
+
+    <p>
+      This prototype includes words connected through direct borrowing,
+      longer transmission routes, and shared histories across Arabic,
+      Turkish and Spanish.
+    </p>
+  </div>
+<div class="word-search-wrap">
+  <input
+    type="search"
+    id="word-search"
+    class="word-search"
+    placeholder="Search Arabic, Turkish, Spanish or meaning…"
+    aria-label="Search words"
+  >
+</div>
+
+ <div class="word-universe-controls">
+
+  <button class="word-filter active" data-filter="all">
+    All
+  </button>
+
+  <button class="word-filter" data-filter="arabic-turkish">
+    Arabic → Turkish
+  </button>
+
+  <button class="word-filter" data-filter="hispanic-arabic">
+    Through Hispanic Arabic
+  </button>
+
+  <button class="word-filter" data-filter="arabic-bridge">
+    Arabic as a bridge
+  </button>
+
+  <button class="word-filter" data-filter="both">
+    Appears in all three
+  </button>
+
+</div>
+
+
+  <div class="word-universe">
+
+    <div class="word-universe-header">
+      <span>Arabic</span>
+      <span>Turkish</span>
+      <span>Spanish</span>
+    </div>
+
+    <div id="word-universe-list"></div>
+
+  </div>
+
+
+  <aside
+    class="word-detail"
+    id="word-detail"
+    aria-live="polite"
+  >
+
+    <button
+      class="word-detail-close"
+      id="word-detail-close"
+      aria-label="Close details"
+    >
+      ×
+    </button>
+
+    <p class="word-detail-kicker">
+      Word history
+    </p>
+
+    <div
+      class="word-detail-arabic"
+      id="detail-arabic"
+      lang="ar"
+      dir="rtl"
+    ></div>
+
+    <h3 id="detail-meaning"></h3>
+
+    <div class="word-detail-grid">
+
+      <div>
+        <span class="detail-label">Turkish</span>
+        <span id="detail-turkish"></span>
+      </div>
+
+      <div>
+        <span class="detail-label">Spanish</span>
+        <span id="detail-spanish"></span>
+      </div>
+
+      <div>
+        <span class="detail-label">Source language</span>
+        <span id="detail-source"></span>
+      </div>
+
+      <div>
+        <span class="detail-label">Route</span>
+        <span id="detail-route"></span>
+      </div>
+
+      <div>
+        <span class="detail-label">Category</span>
+        <span id="detail-category"></span>
+      </div>
+
+    </div>
+
+  </aside>
+
+</section>
+
+<section class="method-section">
+
+  <div class="method-inner">
+
+    <p class="section-kicker">
+      Methodology
+    </p>
+
+    <h2>
+      How these word histories were traced.
+    </h2>
+
+    <div class="method-grid">
+
+      <div>
+        <h3>Word selection</h3>
+
+        <p>
+          The dataset was manually compiled for this project from
+          word-level etymological research rather than downloaded
+          from a single source.
+        </p>
+
+        <p>
+          The examples were selected to show different kinds of
+          linguistic movement, including direct borrowing,
+          multi-language transmission and changes in written form.
+        </p>
+      </div>
+
+      <div>
+        <h3>Routes</h3>
+
+        <p>
+          For each word, I recorded a source language and transmission
+          route based on the etymological information collected during
+          the research process.
+        </p>
+
+        <p>
+          A word appearing in Arabic, Turkish and Spanish does not
+          necessarily mean it traveled directly from Arabic to Turkish
+          to Spanish. The route field is therefore kept separate from
+          the languages in which a form appears.
+        </p>
+      </div>
+
+      <div>
+        <h3>Written-form similarity</h3>
+
+        <p>
+          For words recorded with a direct Arabic-to-Turkish route,
+          I compared the Arabic transliteration with the modern Turkish
+          written form.
+        </p>
+
+        <p>
+          Selected transliteration marks and orthographic differences
+          were normalized before calculating a string-similarity score
+          from 0 to 1. A score of 1 means the normalized written forms
+          match exactly.
+        </p>
+
+        <p>
+          The score is a comparison of written forms only. It does not
+          measure pronunciation, meaning or overall linguistic distance.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="method-sources">
+
+      <p class="section-kicker">
+        Data and sources
+      </p>
+
+      <p>
+        For each word, the working dataset records the forms used in
+        Arabic, Turkish and Spanish where relevant, along with source
+        language, transmission route, relationship type, research notes
+        and confidence information where available.
+      </p>
+
+      <p>
+        Etymological information and transmission routes were researched
+        at the word level using dictionary and linguistic references
+        recorded during the research process. Where an origin or route
+        was uncertain, that uncertainty was retained in the notes rather
+        than presented as definitive.
+      </p>
+
+      <p>
+        Geographic boundaries used in the interactive maps are drawn
+        from World Atlas / TopoJSON.
+      </p>
+
+    </div>
+
+    <div class="method-tools">
+
+      <p class="section-kicker">
+        Tools
+      </p>
+
+      <p>
+        Python and Jupyter were used to assemble and analyze the dataset.
+        The interactive was built with HTML, CSS, JavaScript and D3.js,
+        with World Atlas / TopoJSON used for geographic boundaries.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="closing-section">
+
+  <p>
+    Every borrowed word carries a record of contact.
+  </p>
+
+</section>
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
